@@ -14,7 +14,6 @@ import {
   X,
   CheckCircle2,
 } from 'lucide-react';
-import Scene3D from './components/Scene3D';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -194,8 +193,48 @@ export default function App() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 h-[420px] sm:h-[520px] lg:h-[580px] relative">
-            <Scene3D scrollProgress={scrollProgress} />
+          <div className="lg:col-span-6 relative harmony-hero">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="rounded-[2.5rem] bg-[#181512] text-[#FAF8F5] p-8 sm:p-12 border border-[#C6A46C]/30 shadow-2xl relative overflow-hidden"
+            >
+              <div className="flex items-center justify-between border-b border-white/10 pb-6">
+                <div>
+                  <span className="text-[11px] uppercase tracking-[0.24em] text-[#C6A46C]">
+                    Oran · Centre-Ville
+                  </span>
+                  <div className="font-display italic text-3xl mt-1 text-white">
+                    Smile Architecture
+                  </div>
+                </div>
+                <Sparkles className="w-7 h-7 text-[#C6A46C]" />
+              </div>
+
+              <div className="mt-7 grid sm:grid-cols-2 gap-4">
+                {[
+                  { k: 'Esthétique', v: 'Facettes & Blanchiment' },
+                  { k: 'Implantologie', v: 'Planification Numérique' },
+                  { k: 'Orthodontie', v: 'Alignement Discret' },
+                  { k: 'Horaires', v: 'Sam – Jeu · 09:00–17:30' },
+                ].map((box) => (
+                  <div key={box.k} className="rounded-2xl bg-white/5 border border-white/10 p-4">
+                    <div className="text-[10px] uppercase tracking-[0.2em] text-[#C6A46C]">
+                      {box.k}
+                    </div>
+                    <div className="mt-1 text-sm font-medium text-white">{box.v}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between text-xs text-white/60">
+                <span>Avenue Bouguerri Khelifa, Oran</span>
+                <a href="tel:+213557532218" className="text-[#C6A46C] font-semibold hover:text-white">
+                  0557 53 22 18 →
+                </a>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
